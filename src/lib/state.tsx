@@ -6,7 +6,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { customers, lowStockAt, orders as seedOrders, products as seedProducts, store, type Order, type Product } from "../data/store";
 
-const KEY = "kilnhouse-admin-v1";
+const KEY = "kilnhouse-admin-v2";
 
 type Saved = { products: Product[]; orders: Order[] };
 
@@ -77,8 +77,10 @@ export function useStore() {
 
 export function orderTotals(o: Order) {
   const subtotal = o.items.reduce((s, l) => s + l.qty * l.price, 0);
-  const tax = Math.round(subtotal * o.taxRate * 100) / 100;
-  return { subtotal, tax, shipping: o.shipping, total: subtotal + o.shipping + tax, units: o.items.reduce((s, l) => s + l.qty, 0) };
+  const total = Math.round((subtotal + o.shipping) * 100) / 100;
+  // Prices include VAT, so the VAT is worked back out of the total.
+  const vat = Math.round(((total * o.vatRate) / (1 + o.vatRate)) * 100) / 100;
+  return { subtotal, vat, shipping: o.shipping, total, units: o.items.reduce((s, l) => s + l.qty, 0) };
 }
 
 export const customerById = (id: string) => customers.find((c) => c.id === id);

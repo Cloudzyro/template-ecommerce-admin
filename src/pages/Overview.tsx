@@ -47,10 +47,10 @@ export function Overview() {
   const oldest = toFulfill[toFulfill.length - 1];
 
   const stats = [
-    { label: "Revenue", value: fmtMoney(revenue), change: pct(((revenue - prevRevenue) / prevRevenue) * 100), good: revenue >= prevRevenue, vs: `vs Oct 1 to ${dayOfMonth}` },
-    { label: "Orders", value: String(mtd.length), change: `${mtd.length - prevSame.length >= 0 ? "+" : "-"}${Math.abs(mtd.length - prevSame.length)}`, good: mtd.length >= prevSame.length, vs: `vs Oct 1 to ${dayOfMonth}` },
+    { label: "Revenue", value: fmtMoney(revenue), change: pct(((revenue - prevRevenue) / prevRevenue) * 100), good: revenue >= prevRevenue, vs: `vs 1 to ${dayOfMonth} Oct` },
+    { label: "Orders", value: String(mtd.length), change: `${mtd.length - prevSame.length >= 0 ? "+" : "-"}${Math.abs(mtd.length - prevSame.length)}`, good: mtd.length >= prevSame.length, vs: `vs 1 to ${dayOfMonth} Oct` },
     { label: "Average order", value: fmtMoney(aov), change: pct(((aov - prevAov) / prevAov) * 100), good: aov >= prevAov, vs: "vs October" },
-    { label: "To fulfill", value: String(toFulfill.length), change: oldest ? `oldest from ${fmtShortDate(oldest.placedAt)}` : "all shipped", good: true, vs: "", plain: true },
+    { label: "To fulfil", value: String(toFulfill.length), change: oldest ? `oldest from ${fmtShortDate(oldest.placedAt)}` : "all sent", good: true, vs: "", plain: true },
   ];
 
   const top = [...products].filter((p) => p.sold30 > 0).sort((a, b) => b.sold30 - a.sold30).slice(0, 5);
@@ -65,10 +65,10 @@ export function Overview() {
     <div className="enter">
       <PageHeader
         title={`${chart.thisMonth} 2026`}
-        sub={`${store.name}, month to date through ${fmtShortDate(store.today)}`}
+        sub={`${store.name}, month to date, to ${fmtShortDate(store.today)}`}
         actions={
           <Link to="/orders?status=unfulfilled" className={btn.primary}>
-            Fulfill orders
+            Fulfil orders
           </Link>
         }
       />
@@ -154,7 +154,7 @@ export function Overview() {
                 <tr className="border-b border-line">
                   <th scope="col" className="px-6 py-2 font-normal">Order</th>
                   <th scope="col" className="px-3 py-2 font-normal">Customer</th>
-                  <th scope="col" className="px-3 py-2 font-normal">Fulfillment</th>
+                  <th scope="col" className="px-3 py-2 font-normal">Fulfilment</th>
                   <th scope="col" className="px-6 py-2 text-right font-normal">Total</th>
                 </tr>
               </thead>

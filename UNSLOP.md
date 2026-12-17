@@ -16,9 +16,9 @@ Level: light. The template was built with the skill's rules in mind (neutral sur
 
 ## Direction
 
-- Product: the back office of Kilnhouse Ceramics, a small studio selling wheel-thrown mugs, bowls, plates and vases online
+- Product: the back office of Kilnhouse Ceramics, a small Stoke-on-Trent studio selling wheel-thrown mugs, bowls, plates and vases online
 - Character: tidy, unhurried, hands-on
-- World: the studio's packing table: glaze test tiles, raw clay, brown paper and shipping labels
+- World: a Stoke-on-Trent studio's packing table: glaze test tiles, raw clay, brown paper and Royal Mail labels
 - Moments: the pieces themselves, drawn in code in their glazes with the unglazed clay foot showing; the month's running revenue against last month
 - Signature: a glaze swatch dot beside every variant, in the product table, order lines, low-stock list and the product preview
 
@@ -27,10 +27,10 @@ Level: light. The template was built with the skill's rules in mind (neutral sur
 - Spacing: tables, rows and cards on one 4px rhythm; line items now two columns (piece, then amount with unit price under it) so they hold at 360px
 - Color: near-neutral grey ramp with the faintest warmth; celadon only for the chart line, the top best seller, active tab and selection; one ink primary button everywhere; stock color only on the note ("1 glaze low"), never on the count
 - Icons: lucide at 16px, stroke 1.5, in the secondary text color
-- Copy: page title names the period ("November 2026"), changes say what they compare to ("vs Oct 1 to 25"), no trailing periods on short strings
-- Type: DM Sans for the interface, Fraunces only for page titles; tabular figures and one money format ($0.00) across every table
+- Copy: page title names the period ("November 2026"), changes say what they compare to ("vs 1 to 25 Oct"), no trailing periods on short strings
+- Type: DM Sans for the interface, Fraunces only for page titles; tabular figures and one money format (£0.00) across every table
 - Layout: light sidebar 256 wide with grouped nav and counts, content capped at 1440; grid children get `min-width: 0` so tables scroll inside their card
-- Details: chart redrawn as a monotone curve with round grid steps ($3k), muted labels, dashed last month; pots gained rims, a hairline outline and a soil top on the planter
+- Details: chart redrawn as a monotone curve with round grid steps (£3k), muted labels, dashed last month; pots gained rims, a hairline outline and a soil top on the planter
 - Visuals: no images; the product drawings are the moment
 - Motion: one short fade and rise per page; hover is a color step, press a 0.98 scale
 

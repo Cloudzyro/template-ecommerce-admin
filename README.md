@@ -9,13 +9,13 @@ A free ecommerce admin dashboard template in React: sales overview, orders with 
 ## What's included
 
 - Sidebar with a store switcher and grouped menu, a search bar that jumps to orders, and a slide-out menu on phones and tablets
-- Overview: revenue, orders, average order and orders to fulfill, a month-to-date revenue chart against last month (hover for each day), best sellers and a running-low list
+- Overview: revenue, orders, average order and orders to fulfil, a month-to-date revenue chart against last month (hover for each day), best sellers and a running-low list
 - Orders: status tabs with counts (all, unfulfilled, unpaid, fulfilled, returned), search by order number, customer or email, sortable columns and pagination
-- Order detail: line items with product pictures, totals with shipping and tax, payment and fulfillment status, a timeline of events, the customer and shipping address, and a working Mark as fulfilled button
+- Order detail: line items with product pictures, totals with postage and the VAT included, payment and fulfilment status, a timeline of events, the customer and delivery address, and a working Mark as fulfilled button
 - Products: stock per product with low and out-of-stock notes, a stock filter, search by title or SKU, and sorting
 - Product editor: title, description, price, compare-at price, status, collection, and SKU and stock for each glaze, with validation, a live preview and a saved confirmation
 - Customers: a sortable, searchable list and a page per customer with their orders
-- Product pictures drawn in code (no photos), so they scale cleanly and change color with each variant
+- Product pictures drawn in code (no photos), so they scale cleanly and change colour with each variant
 - Edits and fulfilled orders are kept in the browser's localStorage, so the demo feels real; nothing is sent anywhere
 - Light and dark themes, hash routing that works on any static host, and accessible tables, tabs, labels and focus styles
 
@@ -31,8 +31,8 @@ pnpm preview    # serve the built site
 ## Make it yours
 
 - **Store, menu, products, glazes, customers and orders:** everything lives in `src/data/store.ts`. The orders are generated from a fixed seed so the sample stays the same; replace them with your own array or an API call. The editable copy of products and orders (and the localStorage saving) is in `src/lib/state.tsx`, which is the place to call your own API.
-- **Product pictures:** `src/components/Pot.tsx` draws each shape. Glaze colors come from `glazes` in the data file. For real photos, swap `<Pot>` for an `<img>` with alt text.
-- **Colors:** edit the CSS variables in `src/index.css` (`:root` for light, `.dark` for dark). The accent is `--accent`; the chart uses `--chart-now` and `--chart-then`.
+- **Product pictures:** `src/components/Pot.tsx` draws each shape. Glaze colours come from `glazes` in the data file. For real photos, swap `<Pot>` for an `<img>` with alt text.
+- **Colours:** edit the CSS variables in `src/index.css` (`:root` for light, `.dark` for dark). The accent is `--accent`; the chart uses `--chart-now` and `--chart-then`.
 - **Fonts:** DM Sans and Fraunces are self-hosted through Fontsource and imported at the top of `src/index.css`. Fraunces is used only for page titles (`.page-title`).
 - **Pages:** add a page in `src/pages/`, a route in `src/main.tsx` and a menu item in `nav` in the data file.
 - **Sign-in:** there's none. Put the app behind your own auth (for example Supabase Auth, Clerk or your host's access controls) before using real data.

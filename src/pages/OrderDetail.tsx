@@ -102,16 +102,16 @@ export function OrderDetail() {
                 <dd>{fmtMoney(t.subtotal)}</dd>
               </div>
               <div className="flex justify-between text-fg2">
-                <dt>Shipping</dt>
-                <dd>{t.shipping === 0 ? "Free over $100" : fmtMoney(t.shipping)}</dd>
-              </div>
-              <div className="flex justify-between text-fg2">
-                <dt>Sales tax ({Math.round(order.taxRate * 100)}%)</dt>
-                <dd>{fmtMoney(t.tax)}</dd>
+                <dt>Postage</dt>
+                <dd>{t.shipping === 0 ? "Free over £75" : fmtMoney(t.shipping)}</dd>
               </div>
               <div className="flex justify-between border-t border-line pt-3 text-[15px] font-medium">
                 <dt>Total</dt>
                 <dd>{fmtMoney(t.total)}</dd>
+              </div>
+              <div className="flex justify-between text-xs text-muted">
+                <dt>Includes VAT at {Math.round(order.vatRate * 100)}%</dt>
+                <dd>{fmtMoney(t.vat)}</dd>
               </div>
               <div className="flex justify-between text-fg2">
                 <dt>{order.payment === "refunded" ? "Refunded" : order.payment === "pending" ? "Due" : "Paid by customer"}</dt>
@@ -167,7 +167,7 @@ export function OrderDetail() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-muted">Ship to</dt>
+                <dt className="text-xs text-muted">Deliver to</dt>
                 <dd className="mt-1 text-fg2">
                   {c.name}
                   {c.address.map((line) => (

@@ -1,11 +1,11 @@
-import { ChevronsUpDown, LayoutGrid, Menu, Moon, Package, Receipt, Search, Sun, Users, X } from "lucide-react";
+import { ChevronsUpDown, LayoutGrid, Menu, Moon, Package, ReceiptPoundSterling, Search, Sun, Users, X } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { nav, store, type NavItem } from "../data/store";
 import { cx } from "../lib/format";
 import { useStore } from "../lib/state";
 
-const icons: Record<NavItem["icon"], typeof LayoutGrid> = { overview: LayoutGrid, orders: Receipt, products: Package, customers: Users };
+const icons: Record<NavItem["icon"], typeof LayoutGrid> = { overview: LayoutGrid, orders: ReceiptPoundSterling, products: Package, customers: Users };
 
 function Mark() {
   // A kiln arch: the store's flat mark.
@@ -80,7 +80,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                       <I className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                       <span className="flex-1">{item.label}</span>
                       {count ? (
-                        <span className="num text-xs text-muted" aria-label={item.to === "/orders" ? `${count} to fulfill` : `${count} low on stock`}>
+                        <span className="num text-xs text-muted" aria-label={item.to === "/orders" ? `${count} to fulfil` : `${count} low on stock`}>
                           {count}
                         </span>
                       ) : null}

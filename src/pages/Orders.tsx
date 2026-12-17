@@ -63,7 +63,7 @@ export function Orders() {
 
   return (
     <div className="enter">
-      <PageHeader title="Orders" sub={`${orders.length} orders since October 1`} />
+      <PageHeader title="Orders" sub={`${orders.length} orders since 1 October`} />
       <Card>
         <div className="flex flex-col gap-3 border-b border-line px-4 pt-3 lg:flex-row lg:items-end lg:justify-between">
           <div role="tablist" aria-label="Filter orders" className="-mb-px flex gap-1 overflow-x-auto">
@@ -106,7 +106,7 @@ export function Orders() {
                 <SortHeader label="Date" active={sort.key === "date"} dir={sort.dir} onClick={by("date")} />
                 <SortHeader label="Customer" active={sort.key === "customer"} dir={sort.dir} onClick={by("customer")} />
                 <th scope="col" className="px-4 py-3 font-normal">Payment</th>
-                <th scope="col" className="px-4 py-3 font-normal">Fulfillment</th>
+                <th scope="col" className="px-4 py-3 font-normal">Fulfilment</th>
                 <SortHeader label="Items" active={sort.key === "items"} dir={sort.dir} onClick={by("items")} align="right" />
                 <SortHeader label="Total" active={sort.key === "total"} dir={sort.dir} onClick={by("total")} align="right" />
               </tr>
